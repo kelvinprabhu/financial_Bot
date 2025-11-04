@@ -66,12 +66,9 @@ class SimpleTextProcessor:
         print("✅ Embedding model ready!")
 
         print("🔄 Loading language model...")
-        model_name = "openlm-research/open_llama_3b"   # ✅ free to use model
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-        self.model = AutoModelForCausalLM.from_pretrained(
-            model_name,
-            device_map="auto"
-        )
+        model_name = "meta-llama/Llama-3.2-1B"   # ✅ free to use model
+        self.tokenizer = AutoTokenizer.from_pretrained(model_name, use_auth_token=True)
+        self.model = AutoModelForCausalLM.from_pretrained(model_name, device_map="auto", torch_dtype=torch.float16, use_auth_token=True)
         self.tokenizer.pad_token = self.tokenizer.eos_token
         self.model.eval()
         print("✅ Language model ready!")
